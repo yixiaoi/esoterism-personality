@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   FILTER_QUESTIONS,
@@ -21,6 +21,11 @@ import {
   type UserFilters,
 } from "./lib/scoring";
 import { systemsMap } from "./data/systems";
+import {
+  initializeAnalytics,
+  trackLandingPageVisit,
+  trackQuizCompleted,
+} from "./lib/analytics";
 
 type PageState = "home" | "quiz" | "loading" | "result";
 type FeatureAnswerState = Partial<UserFeatureAnswers>;
@@ -39,6 +44,7 @@ function shuffleArray<T>(items: T[]): T[] {
 }
 
 export default function App() {
+  const hasTrackedVisitRef = useRef(false);
   const [page, setPage] = useState<PageState>("home");
   const [featureAnswers, setFeatureAnswers] = useState<FeatureAnswerState>({});
   const [filterAnswers, setFilterAnswers] = useState<FilterAnswerState>({});
@@ -57,6 +63,15 @@ export default function App() {
     () => Object.fromEntries(systems.map((system) => [system.id, system.name])),
     [],
   );
+
+  useEffect(() => {
+    initializeAnalytics();
+
+    if (!hasTrackedVisitRef.current) {
+      trackLandingPageVisit();
+      hasTrackedVisitRef.current = true;
+    }
+  }, []);
 
   const handleFeatureAnswer = (
     featureId: FeatureKey,
@@ -108,6 +123,7 @@ export default function App() {
       setResults(viewModels);
       setActiveViewId(viewModels[0]?.id ?? null);
       setPage("result");
+      trackQuizCompleted();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }, 1200);
   };

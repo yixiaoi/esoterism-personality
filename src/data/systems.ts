@@ -289,7 +289,7 @@ const RAW_SYSTEMS: RawSystemInput[] = [
     id: "renaissance_hermeticism",
     name: "文艺复兴赫尔墨斯主义",
     era: "文艺复兴",
-    dimensions: { D1: 3, D2: 4, D3: 3, D4: 2, D5: 4, D6: 0, D7: 3, D8: 2, D9: 4, D10: 3, D11: 4, D12: 1, D13: 2, D14: 3, D15: 1, D16: 3, D17: 4, D18: 4, D19: 4, D20: 3, D21: 4, D22: 2, D23: 3, D24: 4, D25: 1, D26: 3, D27: 0, D28: 2, D29: 0, D30: 2, D31: 0, D32: 0, D33: 1, D34: 3, D35: 1, D36: 1, D37: 2, D38: 2, D39: 0, D40: 1, D41: 0, D42: 1, D43: 0 },
+    dimensions: { D1: 3, D2: 4, D3: 3, D4: 2, D5: 4, D6: 0, D7: 3, D8: 2, D9: 4, D10: 3, D11: 4, D12: 1, D13: 2, D14: 3, D15: 1, D16: 3, D17: 4, D18: 4, D19: 4, D20: 3, D21: 4, D22: 2, D23: 3, D24: 4, D25: 0, D26: 3, D27: 0, D28: 2, D29: 0, D30: 2, D31: 0, D32: 0, D33: 1, D34: 3, D35: 1, D36: 1, D37: 2, D38: 2, D39: 0, D40: 1, D41: 0, D42: 1, D43: 0 },
     rawFilterRisks: { anti_religion: 3, gender_sensitivity: 3, text_strictness: 4 },
   },
   {
@@ -366,7 +366,7 @@ const RAW_SYSTEMS: RawSystemInput[] = [
     id: "golden_dawn",
     name: "黄金黎明",
     era: "近现代",
-    dimensions: { D1: 4, D2: 4, D3: 2, D4: 4, D5: 3, D6: 1, D7: 2, D8: 2, D9: 4, D10: 4, D11: 3, D12: 1, D13: 2, D14: 4, D15: 2, D16: 4, D17: 4, D18: 3, D19: 4, D20: 1, D21: 4, D22: 4, D23: 1, D24: 4, D25: 2, D26: 1, D27: 2, D28: 4, D29: 1, D30: 0, D31: 1, D32: 1, D33: 0, D34: 4, D35: 1, D36: 0, D37: 3, D38: 4, D39: 0, D40: 2, D41: 0, D42: 1, D43: 1 },
+    dimensions: { D1: 4, D2: 4, D3: 2, D4: 4, D5: 3, D6: 1, D7: 2, D8: 2, D9: 4, D10: 4, D11: 3, D12: 1, D13: 2, D14: 4, D15: 2, D16: 4, D17: 4, D18: 1, D19: 4, D20: 1, D21: 4, D22: 4, D23: 1, D24: 4, D25: 2, D26: 1, D27: 2, D28: 4, D29: 1, D30: 0, D31: 1, D32: 1, D33: 0, D34: 4, D35: 1, D36: 0, D37: 3, D38: 4, D39: 0, D40: 2, D41: 0, D42: 1, D43: 1 },
     rawFilterRisks: { anti_religion: 1, gender_sensitivity: 2, text_strictness: 4 },
   },
   {
@@ -408,7 +408,7 @@ const RAW_SYSTEMS: RawSystemInput[] = [
     id: "wicca",
     name: "威卡",
     era: "现代",
-    dimensions: { D1: 3, D2: 4, D3: 2, D4: 1, D5: 4, D6: 0, D7: 4, D8: 3, D9: 4, D10: 1, D11: 3, D12: 0, D13: 4, D14: 4, D15: 3, D16: 3, D17: 0, D18: 1, D19: 2, D20: 3, D21: 3, D22: 3, D23: 3, D24: 3, D25: 0, D26: 1, D27: 0, D28: 2, D29: 2, D30: 0, D31: 2, D32: 0, D33: 4, D34: 1, D35: 1, D36: 0, D37: 1, D38: 1, D39: 0, D40: 0, D41: 0, D42: 2, D43: 0 },
+    dimensions: { D1: 3, D2: 4, D3: 2, D4: 1, D5: 4, D6: 0, D7: 4, D8: 3, D9: 4, D10: 1, D11: 3, D12: 0, D13: 4, D14: 4, D15: 3, D16: 3, D17: 0, D18: 0, D19: 2, D20: 3, D21: 3, D22: 3, D23: 3, D24: 3, D25: 0, D26: 1, D27: 0, D28: 2, D29: 2, D30: 0, D31: 2, D32: 0, D33: 4, D34: 1, D35: 1, D36: 0, D37: 1, D38: 1, D39: 0, D40: 0, D41: 0, D42: 2, D43: 0 },
     rawFilterRisks: { anti_religion: 0, gender_sensitivity: 0, text_strictness: 4 },
   },
   {
@@ -422,7 +422,7 @@ const RAW_SYSTEMS: RawSystemInput[] = [
     id: "new_age",
     name: "新纪元",
     era: "现代",
-    dimensions: { D1: 2, D2: 4, D3: 3, D4: 0, D5: 4, D6: 0, D7: 3, D8: 3, D9: 3, D10: 2, D11: 4, D12: 0, D13: 1, D14: 4, D15: 3, D16: 3, D17: 1, D18: 1, D19: 1, D20: 3, D21: 3, D22: 1, D23: 3, D24: 3, D25: 0, D26: 0, D27: 0, D28: 0, D29: 1, D30: 0, D31: 1, D32: 1, D33: 2, D34: 1, D35: 0, D36: 0, D37: 0, D38: 1, D39: 0, D40: 0, D41: 2, D42: 1, D43: 3 },
+    dimensions: { D1: 2, D2: 4, D3: 3, D4: 0, D5: 4, D6: 0, D7: 3, D8: 3, D9: 3, D10: 2, D11: 4, D12: 0, D13: 1, D14: 4, D15: 3, D16: 3, D17: 0, D18: 0, D19: 1, D20: 3, D21: 3, D22: 1, D23: 3, D24: 3, D25: 0, D26: 0, D27: 0, D28: 0, D29: 1, D30: 0, D31: 1, D32: 1, D33: 2, D34: 1, D35: 0, D36: 0, D37: 0, D38: 1, D39: 0, D40: 0, D41: 2, D42: 1, D43: 3 },
     rawFilterRisks: { anti_religion: 0, gender_sensitivity: 0, text_strictness: 4 },
   },
 ];

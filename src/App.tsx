@@ -1,7 +1,12 @@
 import { useMemo, useState } from "react";
 
-import { FILTER_QUESTIONS, FEATURE_QUESTIONS } from "./data/questions";
+import {
+  FILTER_QUESTIONS,
+  FEATURE_QUESTIONS,
+  type Question,
+} from "./data/questions";
 import { systems } from "./data/systems";
+import { HomePage } from "./components/HomePage";
 import { QuizPage } from "./components/QuizPage";
 import { ResultPage } from "./components/ResultPage";
 import {
@@ -17,15 +22,29 @@ import {
 } from "./lib/scoring";
 import { systemsMap } from "./data/systems";
 
-type PageState = "quiz" | "loading" | "result";
+type PageState = "home" | "quiz" | "loading" | "result";
 type FeatureAnswerState = Partial<UserFeatureAnswers>;
 type FilterQuestionId = (typeof FILTER_QUESTIONS)[number]["id"];
 type FilterAnswerState = Partial<Record<FilterQuestionId, 0 | 1 | 2 | 3 | 4>>;
 
+function shuffleArray<T>(items: T[]): T[] {
+  const next = [...items];
+
+  for (let index = next.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [next[index], next[swapIndex]] = [next[swapIndex], next[index]];
+  }
+
+  return next;
+}
+
 export default function App() {
-  const [page, setPage] = useState<PageState>("quiz");
+  const [page, setPage] = useState<PageState>("home");
   const [featureAnswers, setFeatureAnswers] = useState<FeatureAnswerState>({});
   const [filterAnswers, setFilterAnswers] = useState<FilterAnswerState>({});
+  const [questions, setQuestions] = useState<Question[]>(() =>
+    shuffleArray([...FEATURE_QUESTIONS, ...FILTER_QUESTIONS]),
+  );
   const [showWarning, setShowWarning] = useState(false);
   const [results, setResults] = useState<ResultViewModel[]>([]);
   const [activeViewId, setActiveViewId] = useState<string | null>(null);
@@ -98,14 +117,29 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleRestart = () => {
-    setPage("quiz");
+  const resetQuizState = () => {
     setFeatureAnswers({});
     setFilterAnswers({});
+    setQuestions(shuffleArray([...FEATURE_QUESTIONS, ...FILTER_QUESTIONS]));
     setShowWarning(false);
     setResults([]);
     setActiveViewId(null);
+  };
+
+  const handleStart = () => {
+    resetQuizState();
+    setPage("quiz");
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleBackHome = () => {
+    resetQuizState();
+    setPage("home");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleRestart = () => {
+    handleStart();
   };
 
   if (page === "loading") {
@@ -161,14 +195,20 @@ export default function App() {
     );
   }
 
+  if (page === "home") {
+    return <HomePage onStart={handleStart} />;
+  }
+
   return (
     <QuizPage
       answeredCount={answeredCount}
       totalQuestionCount={totalQuestionCount}
+      questions={questions}
       featureAnswers={featureAnswers}
       filterAnswers={filterAnswers}
       onFeatureAnswer={handleFeatureAnswer}
       onFilterAnswer={handleFilterAnswer}
+      onBackHome={handleBackHome}
       onSubmit={handleSubmit}
       showWarning={showWarning}
     />

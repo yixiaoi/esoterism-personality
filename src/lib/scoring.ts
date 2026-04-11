@@ -1,16 +1,10 @@
 export const FEATURES_HIGH_WEIGHT = [
-  "body_limitation",
   "body_as_vessel",
-  "monism",
-  "dualism",
   "plural_divinity",
-  "present_experience",
   "reincarnation",
   "beyond_single_life",
-  "group_path",
   "solitary_path",
   "boundary_preservation",
-  "integration",
   "ancient_authority",
   "source_text",
 ] as const;
@@ -24,7 +18,6 @@ export const FEATURES_MEDIUM_WEIGHT = [
   "inner_direct_access",
   "object_ritual_mediation",
   "teacher_spirit_mediation",
-  "structured_learning",
   "openness",
   "symbolic_interpretation",
   "rational_purification",
@@ -34,7 +27,10 @@ export const FEATURES_MEDIUM_WEIGHT = [
   "orthodox_container",
   "transgressive_power",
   "psychological_vs_ontological",
-  "nature_religion_over_energy_tools",
+  "layered_cosmos",
+  "historical_reconstruction",
+  "tradition_specificity",
+  "anti_toolbox",
 ] as const;
 
 export const ALL_FEATURES = [

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 
+import { useViewport } from "../lib/useViewport";
 import type { ResultViewModel } from "../lib/resultHelpers";
 
 interface ResultPageProps {
@@ -220,6 +221,7 @@ export function ResultPage({
   onSwitchView,
   onRestart,
 }: ResultPageProps) {
+  const { isMobile, isTablet } = useViewport();
   const mainResult =
     results.find((result) => result.id === activeViewId) ?? results[0];
   const secondaryResults = results.filter((result) => result.id !== mainResult?.id);
@@ -230,31 +232,104 @@ export function ResultPage({
 
   return (
     <div style={styles.page}>
-      <div style={styles.container}>
-        <header style={styles.header}>
+      <div
+        style={{
+          ...styles.container,
+          padding: isMobile ? "72px 18px 96px" : isTablet ? "96px 20px 120px" : "128px 24px 160px",
+        }}
+      >
+        <header
+          style={{
+            ...styles.header,
+            marginBottom: isMobile ? "44px" : "64px",
+          }}
+        >
           <div style={styles.eyebrow}>Top 4 Systems</div>
-          <h1 style={styles.title}>匹配结果</h1>
+          <h1
+            style={{
+              ...styles.title,
+              fontSize: isMobile ? "28px" : "40px",
+              letterSpacing: isMobile ? "0.1em" : "0.2em",
+            }}
+          >
+            匹配结果
+          </h1>
         </header>
 
-        <section style={styles.hero}>
+        <section
+          style={{
+            ...styles.hero,
+            marginBottom: isMobile ? "72px" : "128px",
+          }}
+        >
           <div style={styles.heroTop}>
-            <div style={styles.heroRank}>No.0{mainResult.rank} 主导契合</div>
-            <div style={styles.heroScore}>
+            <div
+              style={{
+                ...styles.heroRank,
+                marginBottom: isMobile ? "22px" : "34px",
+                letterSpacing: isMobile ? "0.22em" : "0.5em",
+              }}
+            >
+              No.0{mainResult.rank} 主导契合
+            </div>
+            <div
+              style={{
+                ...styles.heroScore,
+                fontSize: isMobile ? "28px" : "34px",
+                marginBottom: isMobile ? "20px" : "28px",
+              }}
+            >
               {mainResult.matchScore}
               <span style={styles.heroScoreMeta}>Match</span>
             </div>
-            <h2 style={styles.heroName}>
+            <h2
+              style={{
+                ...styles.heroName,
+                fontSize: isMobile ? "32px" : "52px",
+                letterSpacing: isMobile ? "0.08em" : "0.22em",
+                lineHeight: isMobile ? 1.35 : 1.2,
+              }}
+            >
               {systemNameMap[mainResult.id] ?? mainResult.title}
             </h2>
             {mainResult.subtitle ? (
-              <div style={styles.heroEra}>{mainResult.subtitle}</div>
+              <div
+                style={{
+                  ...styles.heroEra,
+                  marginBottom: isMobile ? "18px" : "24px",
+                }}
+              >
+                {mainResult.subtitle}
+              </div>
             ) : null}
-            <div style={styles.summary}>“{mainResult.introductionQuote}”</div>
+            <div
+              style={{
+                ...styles.summary,
+                fontSize: isMobile ? "17px" : "20px",
+                lineHeight: isMobile ? 1.85 : 1.95,
+              }}
+            >
+              “{mainResult.introductionQuote}”
+            </div>
           </div>
 
-          <div style={styles.resonanceRow}>
+          <div
+            style={{
+              ...styles.resonanceRow,
+              flexDirection: isMobile ? "column" : "row",
+              gap: isMobile ? "18px" : "24px",
+              margin: isMobile ? "40px 0" : "64px 0",
+              padding: isMobile ? "24px 0" : "36px 0",
+            }}
+          >
             {mainResult.resonanceWords.map((word, index) => (
-              <div key={word} style={styles.resonanceItem}>
+              <div
+                key={word}
+                style={{
+                  ...styles.resonanceItem,
+                  minWidth: isMobile ? "auto" : "140px",
+                }}
+              >
                 <div style={styles.resonanceLabel}>Resonance 0{index + 1}</div>
                 <div style={styles.resonanceWord}>{word}</div>
               </div>
@@ -263,7 +338,16 @@ export function ResultPage({
 
           <section style={styles.section}>
             <div style={styles.sectionTitle}>流派详细解释</div>
-            <div style={styles.body}>{mainResult.longDescription}</div>
+            <div
+              style={{
+                ...styles.body,
+                fontSize: isMobile ? "18px" : "22px",
+                lineHeight: isMobile ? 1.9 : 2,
+                textAlign: isMobile ? "left" : "center",
+              }}
+            >
+              {mainResult.longDescription}
+            </div>
           </section>
 
           <section style={styles.section}>
@@ -280,7 +364,16 @@ export function ResultPage({
           <div style={{ ...styles.sectionTitle, marginBottom: "26px" }}>
             查看其他灵魂路径 / Explore Other Profiles
           </div>
-          <div style={styles.cardGrid}>
+          <div
+            style={{
+              ...styles.cardGrid,
+              gridTemplateColumns: isMobile
+                ? "1fr"
+                : isTablet
+                  ? "repeat(2, minmax(0, 1fr))"
+                  : "repeat(3, minmax(0, 1fr))",
+            }}
+          >
             {secondaryResults.map((result) => (
               <button
                 key={result.id}
@@ -288,13 +381,23 @@ export function ResultPage({
                 onClick={() => onSwitchView(result.id)}
                 style={{
                   ...styles.cardButton,
+                  minHeight: isMobile ? "220px" : "288px",
+                  padding: isMobile ? "22px" : "28px",
                   borderColor: result.id === activeViewId ? "#000000" : "#f3f3f3",
                 }}
               >
                 <div>
                   <div style={styles.cardRank}>No.0{result.rank}</div>
                   <div style={styles.cardScore}>{result.matchScore}</div>
-                  <div style={styles.cardName}>{result.title}</div>
+                  <div
+                    style={{
+                      ...styles.cardName,
+                      fontSize: isMobile ? "17px" : "20px",
+                      letterSpacing: isMobile ? "0.08em" : "0.14em",
+                    }}
+                  >
+                    {result.title}
+                  </div>
                 </div>
                 <div style={styles.tagRow}>
                   {result.resonanceWords.map((word) => (

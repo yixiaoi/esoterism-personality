@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 
+import { useViewport } from "../lib/useViewport";
+
 type ScaleValue = 0 | 1 | 2 | 3 | 4;
 
 interface AnswerScaleProps {
@@ -20,22 +22,24 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    gap: "16px",
+    gap: "10px",
     flexWrap: "nowrap" as const,
+    width: "100%",
   },
   sideLabel: {
-    width: "72px",
+    width: "56px",
     fontSize: "10px",
-    letterSpacing: "0.18em",
-    textTransform: "uppercase" as const,
+    letterSpacing: "0.08em",
     color: "#c0c0c0",
-    lineHeight: 1.7,
+    lineHeight: 1.45,
+    flexShrink: 0,
   },
   scaleRow: {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    gap: "16px",
+    gap: "12px",
+    flexShrink: 1,
   },
   optionButton: {
     border: "1px solid #d9d9d9",
@@ -61,14 +65,38 @@ export function AnswerScale({
   selectedValue,
   onSelect,
 }: AnswerScaleProps) {
+  const { isMobile } = useViewport();
+
   return (
-    <div style={styles.wrapper}>
-      <span style={{ ...styles.sideLabel, textAlign: "right" }}>完全反对</span>
-      <div style={styles.scaleRow}>
+    <div
+      style={{
+        ...styles.wrapper,
+        gap: isMobile ? "6px" : "10px",
+      }}
+    >
+      <span
+        style={{
+          ...styles.sideLabel,
+          width: isMobile ? "44px" : "56px",
+          textAlign: "right",
+          fontSize: isMobile ? "9px" : "10px",
+          lineHeight: isMobile ? 1.3 : 1.45,
+        }}
+      >
+        完全反对
+      </span>
+      <div
+        style={{
+          ...styles.scaleRow,
+          gap: isMobile ? "8px" : "12px",
+        }}
+      >
         {SCALE_OPTIONS.map((option) => {
           const isSelected = selectedValue === option.value;
           const distanceFromCenter = Math.abs(option.value - 2);
-          const size = 20 + distanceFromCenter * 10;
+          const baseSize = isMobile ? 16 : 20;
+          const stepSize = isMobile ? 8 : 10;
+          const size = baseSize + distanceFromCenter * stepSize;
 
           return (
             <div key={option.value} style={styles.buttonWrap}>
@@ -89,7 +117,17 @@ export function AnswerScale({
           );
         })}
       </div>
-      <span style={{ ...styles.sideLabel, textAlign: "left" }}>完全支持</span>
+      <span
+        style={{
+          ...styles.sideLabel,
+          width: isMobile ? "44px" : "56px",
+          textAlign: "left",
+          fontSize: isMobile ? "9px" : "10px",
+          lineHeight: isMobile ? 1.3 : 1.45,
+        }}
+      >
+        完全支持
+      </span>
     </div>
   );
 }

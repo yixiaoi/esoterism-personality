@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
-import { FILTER_QUESTIONS, FEATURE_QUESTIONS } from "../data/questions";
-import { FEATURE_LABELS } from "../lib/featureMap";
+import type { Question } from "../data/questions";
+import { useViewport } from "../lib/useViewport";
 import type { FeatureKey } from "../lib/scoring";
 import { AnswerScale } from "./AnswerScale";
 import { ProgressBar } from "./ProgressBar";
@@ -9,16 +9,18 @@ import { ProgressBar } from "./ProgressBar";
 type ScaleValue = 0 | 1 | 2 | 3 | 4;
 
 type FeatureAnswerMap = Partial<Record<FeatureKey, ScaleValue>>;
-type FilterQuestionId = (typeof FILTER_QUESTIONS)[number]["id"];
+type FilterQuestionId = Extract<Question, { type: "filter" }>["id"];
 type FilterAnswerMap = Partial<Record<FilterQuestionId, ScaleValue>>;
 
 interface QuizPageProps {
   answeredCount: number;
   totalQuestionCount: number;
+  questions: Question[];
   featureAnswers: FeatureAnswerMap;
   filterAnswers: FilterAnswerMap;
   onFeatureAnswer: (featureId: FeatureKey, value: ScaleValue) => void;
   onFilterAnswer: (filterId: FilterQuestionId, value: ScaleValue) => void;
+  onBackHome: () => void;
   onSubmit: () => void;
   showWarning: boolean;
 }
@@ -40,6 +42,17 @@ const styles = {
     textAlign: "center" as const,
     marginBottom: "88px",
   },
+  backButton: {
+    backgroundColor: "transparent",
+    border: "none",
+    padding: 0,
+    marginBottom: "28px",
+    cursor: "pointer",
+    fontSize: "10px",
+    letterSpacing: "0.3em",
+    textTransform: "uppercase" as const,
+    color: "#b0b0b0",
+  },
   eyebrow: {
     fontSize: "10px",
     letterSpacing: "0.4em",
@@ -59,14 +72,6 @@ const styles = {
     color: "#777777",
     marginTop: "16px",
     lineHeight: 1.7,
-  },
-  sectionTitle: {
-    fontSize: "10px",
-    letterSpacing: "0.32em",
-    textTransform: "uppercase" as const,
-    color: "#b0b0b0",
-    margin: "0 0 28px",
-    textAlign: "center" as const,
   },
   questionCard: {
     padding: "0 0 72px",
@@ -108,22 +113,69 @@ const styles = {
 export function QuizPage({
   answeredCount,
   totalQuestionCount,
+  questions,
   featureAnswers,
   filterAnswers,
   onFeatureAnswer,
   onFilterAnswer,
+  onBackHome,
   onSubmit,
   showWarning,
 }: QuizPageProps) {
+  const { isMobile } = useViewport();
+
   return (
     <div style={styles.page}>
-      <div style={styles.container}>
-        <header style={styles.header}>
-          <div style={styles.eyebrow}>Mysticism System Match</div>
-          <h1 style={styles.title}>神秘主义流派匹配测试</h1>
-          <p style={styles.subtitle}>
-            使用 0 到 4 的五点量表完成全部题目。
-            <br />
+      <div
+        style={{
+          ...styles.container,
+          padding: isMobile ? "64px 18px 88px" : "96px 24px 128px",
+        }}
+      >
+        <header
+          style={{
+            ...styles.header,
+            marginBottom: isMobile ? "56px" : "88px",
+          }}
+        >
+          <button
+            type="button"
+            onClick={onBackHome}
+            style={{
+              ...styles.backButton,
+              marginBottom: isMobile ? "18px" : "28px",
+              fontSize: isMobile ? "11px" : "10px",
+              letterSpacing: isMobile ? "0.18em" : "0.3em",
+            }}
+          >
+            ← 返回首页
+          </button>
+          <div
+            style={{
+              ...styles.eyebrow,
+              fontSize: isMobile ? "9px" : "10px",
+              letterSpacing: isMobile ? "0.18em" : "0.4em",
+            }}
+          >
+            MYSTICISM &amp; esoterism MATCH
+          </div>
+          <h1
+            style={{
+              ...styles.title,
+              fontSize: isMobile ? "26px" : "34px",
+              letterSpacing: isMobile ? "0.1em" : "0.18em",
+              lineHeight: isMobile ? 1.4 : 1.2,
+            }}
+          >
+            神秘主义流派匹配测试
+          </h1>
+          <p
+            style={{
+              ...styles.subtitle,
+              fontSize: isMobile ? "12px" : "13px",
+              marginTop: isMobile ? "14px" : "16px",
+            }}
+          >
             0 = 完全反对，1 = 比较反对，2 = 中立，3 = 比较支持，4 = 完全支持
           </p>
         </header>
@@ -134,60 +186,60 @@ export function QuizPage({
         />
 
         <section>
-          <h2 style={styles.sectionTitle}>主匹配题</h2>
-          {FEATURE_QUESTIONS.map((question, index) => (
-            <div key={question.id} style={styles.questionCard}>
+          {questions.map((question) => (
+            <div
+              key={question.id}
+              style={{
+                ...styles.questionCard,
+                padding: isMobile ? "0 0 48px" : "0 0 72px",
+                marginBottom: isMobile ? "48px" : "72px",
+              }}
+            >
               <div
                 style={{
-                  color: "#b0b0b0",
-                  fontSize: "10px",
-                  marginBottom: "22px",
-                  textAlign: "center",
-                  letterSpacing: "0.22em",
-                  textTransform: "uppercase",
+                  ...styles.questionText,
+                  fontSize: isMobile ? "20px" : "24px",
+                  marginBottom: isMobile ? "24px" : "28px",
                 }}
               >
-                {index + 1}. {FEATURE_LABELS[question.feature]}
+                {question.text}
               </div>
-              <div style={styles.questionText}>{question.text}</div>
               <AnswerScale
-                selectedValue={featureAnswers[question.feature]}
-                onSelect={(value) => onFeatureAnswer(question.feature, value)}
+                selectedValue={
+                  question.type === "feature"
+                    ? featureAnswers[question.feature]
+                    : filterAnswers[question.id]
+                }
+                onSelect={(value) =>
+                  question.type === "feature"
+                    ? onFeatureAnswer(question.feature, value)
+                    : onFilterAnswer(question.id, value)
+                }
               />
             </div>
           ))}
         </section>
 
-        <section>
-          <h2 style={styles.sectionTitle}>过滤题</h2>
-          {FILTER_QUESTIONS.map((question, index) => (
-            <div key={question.id} style={styles.questionCard}>
-              <div
-                style={{
-                  color: "#b0b0b0",
-                  fontSize: "10px",
-                  marginBottom: "22px",
-                  textAlign: "center",
-                  letterSpacing: "0.22em",
-                  textTransform: "uppercase",
-                }}
-              >
-                F{index + 1}. {question.id}
-              </div>
-              <div style={styles.questionText}>{question.text}</div>
-              <AnswerScale
-                selectedValue={filterAnswers[question.id]}
-                onSelect={(value) => onFilterAnswer(question.id, value)}
-              />
-            </div>
-          ))}
-        </section>
-
-        <div style={styles.footer}>
+        <div
+          style={{
+            ...styles.footer,
+            marginTop: isMobile ? "72px" : "120px",
+            paddingTop: isMobile ? "36px" : "56px",
+          }}
+        >
           {showWarning ? (
             <div style={styles.warning}>请先完成所有题目。</div>
           ) : null}
-          <button type="button" onClick={onSubmit} style={styles.submitButton}>
+          <button
+            type="button"
+            onClick={onSubmit}
+            style={{
+              ...styles.submitButton,
+              width: isMobile ? "100%" : "auto",
+              maxWidth: isMobile ? "320px" : undefined,
+              padding: isMobile ? "16px 20px" : "16px 40px",
+            }}
+          >
             提交并计算结果
           </button>
         </div>

@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 
+import { useViewport } from "../lib/useViewport";
+
 interface ProgressBarProps {
   answeredCount: number;
   totalQuestionCount: number;
@@ -34,9 +36,23 @@ export function ProgressBar({
   answeredCount,
   totalQuestionCount,
 }: ProgressBarProps) {
+  const { isMobile } = useViewport();
+
   return (
-    <div style={styles.sticky}>
-      <div style={styles.progressMeta}>
+    <div
+      style={{
+        ...styles.sticky,
+        padding: isMobile ? "12px 0" : "16px 0",
+        marginBottom: isMobile ? "36px" : "56px",
+      }}
+    >
+      <div
+        style={{
+          ...styles.progressMeta,
+          fontSize: isMobile ? "9px" : "10px",
+          letterSpacing: isMobile ? "0.16em" : "0.24em",
+        }}
+      >
         <span>完成进度</span>
         <span>
           {answeredCount} / {totalQuestionCount}

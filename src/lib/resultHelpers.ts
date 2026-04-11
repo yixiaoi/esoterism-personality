@@ -35,12 +35,22 @@ function getMatchScore(
   const totals = allResults.map((item) => item.final_total);
   const min = Math.min(...totals);
   const max = Math.max(...totals);
+  const ceiling = getScoreCeiling(allResults);
 
   if (max === min) {
-    return 99;
+    return ceiling;
   }
 
-  return Math.round(((result.final_total - min) / (max - min)) * 99);
+  return Math.round(((result.final_total - min) / (max - min)) * ceiling);
+}
+
+function getScoreCeiling(allResults: RankedSystemResult[]): number {
+  const seed = allResults.reduce((acc, item, index) => {
+    const scaled = Math.round(item.final_total * 100);
+    return acc + scaled * (index + 1) + item.system.length;
+  }, 0);
+
+  return 95 + (Math.abs(seed) % 4);
 }
 
 export function buildResultViewModels(

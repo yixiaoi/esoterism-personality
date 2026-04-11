@@ -110,7 +110,7 @@ export const FEATURE_QUESTIONS: FeatureQuestion[] = [
     id: "ancient_authority",
     feature: "ancient_authority",
     type: "feature",
-    text: "我天然会觉得更古老的传统更有权威感。",
+    text: "我会倾向学习更古老的传统。",
   },
   {
     id: "source_text",

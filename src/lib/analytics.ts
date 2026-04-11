@@ -17,11 +17,6 @@ function getSessionStorageKey(eventName: string) {
   return `analytics:${eventName}`;
 }
 
-function pushGtag(...args: unknown[]) {
-  window.dataLayer = window.dataLayer ?? [];
-  window.dataLayer.push(args);
-}
-
 export function initializeAnalytics() {
   if (!hasAnalyticsConfig() || analyticsInitialized || typeof window === "undefined") {
     return;
@@ -29,8 +24,8 @@ export function initializeAnalytics() {
 
   if (!window.gtag) {
     window.dataLayer = window.dataLayer ?? [];
-    window.gtag = (...args: unknown[]) => {
-      pushGtag(...args);
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
     };
   }
 

@@ -29,6 +29,12 @@ export const FEATURE_QUESTIONS: FeatureQuestion[] = [
     text: "我非常希望神秘主义学习中包含占星、占卜或其他预测艺术。",
   },
   {
+    id: "hypnosis_magnetism",
+    feature: "hypnosis_magnetism",
+    type: "feature",
+    text: "我会被催眠、磁化、感应场这类术语和实践吸引。",
+  },
+  {
     id: "contemplation",
     feature: "contemplation",
     type: "feature",
@@ -39,6 +45,12 @@ export const FEATURE_QUESTIONS: FeatureQuestion[] = [
     feature: "discipline",
     type: "feature",
     text: "有时需要遵守严格的纪律、禁欲不会让我退缩。",
+  },
+  {
+    id: "everyday_virtue",
+    feature: "everyday_virtue",
+    type: "feature",
+    text: "我会认为在现实生活中行善、履行职责，本身就是灵性道路。",
   },
   {
     id: "living_nature",
@@ -69,6 +81,12 @@ export const FEATURE_QUESTIONS: FeatureQuestion[] = [
     feature: "teacher_spirit_mediation",
     type: "feature",
     text: "导师、圣者、天使等中介能帮助我更强烈地接近神圣体验。",
+  },
+  {
+    id: "spirit_mediumship",
+    feature: "spirit_mediumship",
+    type: "feature",
+    text: "把自己作为一个安静、中性的通道，让灵体或亡者借此发声，这样的灵媒实践让我觉得非常有趣。",
   },
   {
     id: "plural_divinity",

@@ -20,7 +20,7 @@ export const FEATURE_LABELS: Record<FeatureKey, string> = {
   solitary_path: "独修",
   boundary_preservation: "排他",
   rational_purification: "理智思辨",
-  cosmic_harmony: "宇宙和谐",
+  cosmic_harmony: "突破世界",
   law_ritual_reliability: "律法仪轨",
   embodied_intensity: "身体极化",
   orthodox_container: "正统依附",
@@ -30,4 +30,7 @@ export const FEATURE_LABELS: Record<FeatureKey, string> = {
   historical_reconstruction: "历史复原",
   tradition_specificity: "传统专属",
   anti_toolbox: "反工具箱",
+  alchemical_transformation: "炼成变形",
+  silent_emptiness: "虚空寂静",
+  mathematical_order: "数理秩序",
 };

@@ -188,7 +188,7 @@ export function HomePage({ onStart }: HomePageProps) {
             lineHeight: isMobile ? 1.8 : 1.9,
           }}
         >
-          参考自《剑桥西方冥契主义与神秘主义手册》。
+          参考《剑桥西方冥契主义与神秘主义手册》，感谢符诤的中文翻译和给我建议的神秘学好友们
         </p>
 
         <div

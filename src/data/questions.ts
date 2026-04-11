@@ -44,7 +44,7 @@ export const FEATURE_QUESTIONS: FeatureQuestion[] = [
     id: "living_nature",
     feature: "living_nature",
     type: "feature",
-    text: "我倾向把大自然看作有神秘学学习中重要的研究对象。",
+    text: "我倾向把大自然看作神秘学学习中重要的研究对象。",
   },
   {
     id: "body_as_vessel",
@@ -134,7 +134,7 @@ export const FEATURE_QUESTIONS: FeatureQuestion[] = [
     id: "cosmic_harmony",
     feature: "cosmic_harmony",
     type: "feature",
-    text: "我更容易把世界理解为有序、和谐的整体，而不是一个需要被突破或逃离的囚笼。",
+    text: "真正的灵性道路在于超越这个世界的限制，而不是与这个世界达成和谐。",
   },
   {
     id: "law_ritual_reliability",
@@ -152,7 +152,7 @@ export const FEATURE_QUESTIONS: FeatureQuestion[] = [
     id: "orthodox_container",
     feature: "orthodox_container",
     type: "feature",
-    text: "一条真正有效的道路，应当依附在某种正统宗教传统之内，而不是作为独立的现代修炼体系存在。",
+    text: "如果一个体系依附在某种正统宗教传统之内，它更容易是一条有效的道路，",
   },
   {
     id: "transgressive_power",
@@ -176,7 +176,7 @@ export const FEATURE_QUESTIONS: FeatureQuestion[] = [
     id: "historical_reconstruction",
     feature: "historical_reconstruction",
     type: "feature",
-    text: "比起现代重组出一条有效的实践道路，我更在意忠于某个特定古代传统本来的样子。",
+    text: "比起现代为了实践重组出一条道路，我更在意忠于某个特定古代传统本来的样子。",
   },
   {
     id: "tradition_specificity",
@@ -189,6 +189,24 @@ export const FEATURE_QUESTIONS: FeatureQuestion[] = [
     feature: "anti_toolbox",
     type: "feature",
     text: "如果一个体系像是把很多元素自由拼装成个人成长工具箱，我会怀疑它缺少真正的根基。",
+  },
+  {
+    id: "alchemical_transformation",
+    feature: "alchemical_transformation",
+    type: "feature",
+    text: "我认为神秘主义学习是对自我一步步的打磨、提炼、变形与炼成。",
+  },
+  {
+    id: "silent_emptiness",
+    feature: "silent_emptiness",
+    type: "feature",
+    text: "我希望在神秘主义学习中不断放下概念、语言和想象，最后趋向安静与觉悟。",
+  },
+  {
+    id: "mathematical_order",
+    feature: "mathematical_order",
+    type: "feature",
+    text: "我会被数字、比例和几何本身揭示的宇宙的秩序打动。",
   },
 ];
 
@@ -206,7 +224,7 @@ export const FILTER_QUESTIONS: FilterQuestion[] = [
   {
     id: "accept_reconstruction",
     type: "filter",
-    text: "即使某个体系并可能有些不符合客观历史的错误，但只要它确实有道理，我也可以接受。",
+    text: "即使某个体系不太符合客观历史，只要它确实有道理，我也可以接受。",
   },
 ];
 

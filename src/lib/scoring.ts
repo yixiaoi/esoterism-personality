@@ -31,6 +31,9 @@ export const FEATURES_MEDIUM_WEIGHT = [
   "historical_reconstruction",
   "tradition_specificity",
   "anti_toolbox",
+  "alchemical_transformation",
+  "silent_emptiness",
+  "mathematical_order",
 ] as const;
 
 export const ALL_FEATURES = [

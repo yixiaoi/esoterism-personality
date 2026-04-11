@@ -62,13 +62,13 @@ export const FEATURE_QUESTIONS: FeatureQuestion[] = [
     id: "object_ritual_mediation",
     feature: "object_ritual_mediation",
     type: "feature",
-    text: "仪式、物品和特定空间会帮助我更强烈地接近神秘体验。",
+    text: "仪式、物品和特定空间会帮助我进入神秘体验。",
   },
   {
     id: "teacher_spirit_mediation",
     feature: "teacher_spirit_mediation",
     type: "feature",
-    text: "导师、圣者、天使等中介能帮助我更强烈地感受和体验。",
+    text: "导师、圣者、天使等中介能帮助我更强烈地接近神圣体验。",
   },
   {
     id: "plural_divinity",
@@ -98,7 +98,7 @@ export const FEATURE_QUESTIONS: FeatureQuestion[] = [
     id: "source_text",
     feature: "source_text",
     type: "feature",
-    text: "即使由于时间久远，某个体系的资料有残缺，我也愿意思考和学习它。",
+    text: "即使某个体系因年代久远而资料残缺，我也愿意继续学习和理解它。",
   },
   {
     id: "openness",
@@ -128,7 +128,7 @@ export const FEATURE_QUESTIONS: FeatureQuestion[] = [
     id: "rational_purification",
     feature: "rational_purification",
     type: "feature",
-    text: "我更相信真理主要通过理智训练、哲学思辨获得，而不是通过启示、顿悟或神秘传授获得。",
+    text: "我更相信真理主要通过理智训练、哲学思辨获得，而不是通过启示、顿悟或神秘传授。",
   },
   {
     id: "cosmic_harmony",
@@ -146,13 +146,13 @@ export const FEATURE_QUESTIONS: FeatureQuestion[] = [
     id: "embodied_intensity",
     feature: "embodied_intensity",
     type: "feature",
-    text: "强烈的感受，例如疼痛、疾病、狂喜，有助于获得灵性体验神圣。",
+    text: "强烈的感受，例如疼痛、疾病、狂喜，有助于获得灵性体验。",
   },
   {
     id: "orthodox_container",
     feature: "orthodox_container",
     type: "feature",
-    text: "如果一个体系依附在某种正统宗教传统之内，它更容易是一条有效的道路，",
+    text: "如果一个体系依附在某种正统宗教传统之内，我会更容易相信它是一条有效的道路。",
   },
   {
     id: "transgressive_power",
@@ -206,7 +206,7 @@ export const FEATURE_QUESTIONS: FeatureQuestion[] = [
     id: "mathematical_order",
     feature: "mathematical_order",
     type: "feature",
-    text: "我会被数字、比例和几何本身揭示的宇宙的秩序打动。",
+    text: "我会被数字、比例和几何揭示的宇宙秩序打动。",
   },
 ];
 

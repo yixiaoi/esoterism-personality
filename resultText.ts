@@ -15,7 +15,30 @@ export type ResultDetailStatic = {
   shortSummary: string;
   longDescription: string;
   resources: string[];
+  resourceGuide?: ResourceGuide;
 };
+
+export type ResourceLink = {
+  label: string;
+  url: string;
+};
+
+export type ResourceBook = {
+  author: string;
+  title: string;
+};
+
+export type ResourceGuide = {
+  wikipedia?: ResourceLink[];
+  handbookChapter: string;
+  officialSites?: ResourceLink[];
+  books: ResourceBook[];
+};
+
+const book = (author: string, title: string): ResourceBook => ({
+  author,
+  title,
+});
 
 const IMAGE_BASE_PATH = "/images/systems";
 
@@ -227,6 +250,445 @@ export const RESULT_DETAILS_BY_NAME: Record<string, ResultDetailStatic> =
     RESULT_DETAILS.map((detail) => [detail.systemName, detail]),
   );
 
+const RESOURCE_GUIDES_BY_NAME: Record<string, ResourceGuide> = {
+  "毕达哥拉斯主义": {
+    wikipedia: [
+      { label: "Pythagoras", url: "https://en.wikipedia.org/wiki/Pythagoras" },
+      { label: "Pythagoreanism", url: "https://en.wikipedia.org/wiki/Pythagoreanism" },
+    ],
+    handbookChapter: "第一部分 —— 毕达哥拉斯与毕达哥拉斯主义",
+    books: [
+      book("Burkert, Walter.", "Lore and Science in Ancient Pythagoreanism."),
+      book("Gorman, Peter.", "Pythagoras: A Life."),
+      book("Guthrie, Kenneth Sylvan.", "The Pythagorean Sourcebook and Library."),
+      book("Riedweg, Christoph.", "Pythagoras: His Life, Teaching, and Influence."),
+    ],
+  },
+  "新柏拉图主义": {
+    wikipedia: [
+      { label: "Neoplatonism", url: "https://en.wikipedia.org/wiki/Neoplatonism" },
+      { label: "Plotinus", url: "https://en.wikipedia.org/wiki/Plotinus" },
+    ],
+    handbookChapter: "第一部分 —— 柏拉图、普罗提诺与新柏拉图主义",
+    books: [
+      book("Brisson, Luc.", "How Philosophers Saved Myths."),
+      book("Dodds, Eric Robertson.", "The Greeks and the Irrational."),
+      book("Hadot, Pierre.", "Philosophy as a Way of Life / Plotinus, or the Simplicity of Vision."),
+    ],
+  },
+  "晚古赫尔墨斯主义": {
+    wikipedia: [
+      { label: "Hermeticism", url: "https://en.wikipedia.org/wiki/Hermeticism" },
+      { label: "Hermetica", url: "https://en.wikipedia.org/wiki/Hermetica" },
+      { label: "Corpus Hermeticum", url: "https://en.wikipedia.org/wiki/Corpus_Hermeticum" },
+    ],
+    handbookChapter: "第一部分 —— 赫尔墨斯主义与诺斯替主义",
+    books: [
+      book("Broek, Roelof van den.", "Gnostic Religion in Antiquity."),
+      book("Copenhaver, Brian.", "Hermetica."),
+      book("Fowden, Garth.", "The Egyptian Hermes."),
+    ],
+  },
+  "诺斯替主义": {
+    wikipedia: [
+      { label: "Gnosticism", url: "https://en.wikipedia.org/wiki/Gnosticism" },
+      { label: "Nag Hammadi library", url: "https://en.wikipedia.org/wiki/Nag_Hammadi_library" },
+    ],
+    handbookChapter: "第一部分 —— 赫尔墨斯主义与诺斯替主义",
+    books: [
+      book("Filoramo, Giovanni.", "A History of Gnosticism."),
+      book("Meyer, Marvin W. (ed.).", "The Nag Hammadi Scriptures: The International Edition."),
+      book("Rudolph, Kurt.", "Gnosis: The Nature and History of Gnosticism."),
+    ],
+  },
+  "早期犹太冥契主义": {
+    wikipedia: [
+      { label: "Merkabah mysticism", url: "https://en.wikipedia.org/wiki/Merkabah_mysticism" },
+      { label: "Hekhalot literature", url: "https://en.wikipedia.org/wiki/Hekhalot_literature" },
+    ],
+    handbookChapter: "第一部分 —— 早期犹太冥契主义",
+    books: [
+      book("Arbel, Vita Daphna.", "Beholders of Divine Secrets: Mysticism and Myth in the Hekhalot and Merkavah Literature."),
+      book("Dan, Joseph.", "The Ancient Jewish Mysticism."),
+      book("Halperin, David J.", "The Faces of the Chariot."),
+      book("Scholem, Gershom.", "Major Trends in Jewish Mysticism."),
+      book("Wolfson, Elliot R.", "Through a Speculum That Shines."),
+    ],
+  },
+  "早期基督教冥契主义": {
+    wikipedia: [
+      { label: "Christian mysticism", url: "https://en.wikipedia.org/wiki/Christian_mysticism" },
+    ],
+    handbookChapter: "第一部分 —— 早期基督教冥契主义",
+    books: [
+      book("Cohn-Sherbok, Dan & Lavinia.", "Jewish and Christian Mysticism: An Introduction."),
+      book("DeConick, April D.", "Voices of the Mystics."),
+      book("Egan, Harvey D.", "An Anthology of Christian Mysticism."),
+      book("Louth, Andrew.", "The Origins of the Christian Mystical Tradition from Plato to Denys."),
+      book("Schweitzer, Albert.", "The Mysticism of Paul the Apostle."),
+    ],
+  },
+  "苏菲主义": {
+    wikipedia: [{ label: "Sufism", url: "https://en.wikipedia.org/wiki/Sufism" }],
+    handbookChapter: "第二部分 —— 苏菲主义",
+    books: [
+      book("Chittick, William C.", "Sufism: A Short Introduction."),
+      book("Corbin, Henry.", "Spiritual Body and Celestial Earth."),
+      book("Ernst, Carl.", "The Shambhala Guide to Sufism."),
+      book("Nasr, Seyyed Hossein.", "The Garden of Truth."),
+      book("Schimmel, Annemarie.", "Mystical Dimensions of Islam."),
+    ],
+  },
+  "卡巴拉": {
+    wikipedia: [
+      { label: "Kabbalah", url: "https://en.wikipedia.org/wiki/Kabbalah" },
+      { label: "Zohar", url: "https://en.wikipedia.org/wiki/Zohar" },
+    ],
+    handbookChapter: "第二部分 —— 卡巴拉",
+    books: [
+      book("Dan, Joseph.", "Kabbalah: A Very Short Introduction."),
+      book("Idel, Moshe.", "Kabbalah: New Perspectives."),
+      book("Matt, Daniel C.", "The Essential Kabbalah: The Heart of Jewish Mysticism."),
+      book("Scholem, Gershom.", "Origins of the Kabbalah."),
+      book("Wolfson, Elliot R.", "Language, Eros, Being: Kabbalistic Hermeneutics and Poetic Imagination."),
+    ],
+  },
+  "中世纪基督教冥契主义": {
+    wikipedia: [
+      { label: "Christian mysticism", url: "https://en.wikipedia.org/wiki/Christian_mysticism" },
+      { label: "Meister Eckhart", url: "https://en.wikipedia.org/wiki/Meister_Eckhart" },
+    ],
+    handbookChapter: "第二部分 —— 中世纪基督教冥契主义",
+    books: [
+      book("Augustine.", "Confessions."),
+      book("Bernard of Clairvaux.", "Selected Works."),
+      book("Bonaventure.", "The Mind's Journey to God."),
+      book("Eckhart, Meister.", "The Essential Sermons, Commentaries, Treatises, and Defense."),
+      book("McGinn, Bernard.", "The Presence of God: A History of Western Christian Mysticism."),
+    ],
+  },
+  "女性冥契主义": {
+    wikipedia: [
+      { label: "Hildegard of Bingen", url: "https://en.wikipedia.org/wiki/Hildegard_of_Bingen" },
+      { label: "Marguerite Porete", url: "https://en.wikipedia.org/wiki/Marguerite_Porete" },
+      { label: "Beguines and Beghards", url: "https://en.wikipedia.org/wiki/Beguines_and_Beghards" },
+    ],
+    handbookChapter: "第二部分 —— 宾根的希尔德加德与女性冥契主义",
+    books: [
+      book("Bynum, Caroline Walker.", "Fragmentation and Redemption."),
+      book("Hildegard of Bingen.", "Scivias / Symphonia."),
+      book("Hollywood, Amy.", "The Soul as Virgin Wife."),
+      book("Newman, Barbara.", "St. Hildegard's Theology of the Feminine."),
+      book("Porete, Marguerite.", "The Mirror of Simple Souls."),
+    ],
+  },
+  "文艺复兴赫尔墨斯主义": {
+    wikipedia: [
+      { label: "Hermeticism", url: "https://en.wikipedia.org/wiki/Hermeticism" },
+      { label: "Marsilio Ficino", url: "https://en.wikipedia.org/wiki/Marsilio_Ficino" },
+      { label: "Giovanni Pico della Mirandola", url: "https://en.wikipedia.org/wiki/Giovanni_Pico_della_Mirandola" },
+    ],
+    handbookChapter: "第三部分 —— 文艺复兴时期的赫尔墨斯主义",
+    books: [
+      book("Faivre, Antoine.", "The Eternal Hermes."),
+      book("Godwin, Joscelyn.", "The Pagan Dream of the Renaissance."),
+      book("Merkel, Ingrid and Allen G. Debus (eds.).", "Hermeticism and the Renaissance."),
+      book("Walker, D. P.", "The Ancient Theology."),
+      book("Yates, Frances.", "Giordano Bruno and the Hermetic Tradition."),
+    ],
+  },
+  "基督教卡巴拉": {
+    wikipedia: [
+      { label: "Christian Kabbalah", url: "https://en.wikipedia.org/wiki/Christian_Kabbalah" },
+    ],
+    handbookChapter: "第三部分 —— 基督教卡巴拉",
+    books: [
+      book("Beitchman, Philip.", "Alchemy of the Word: Cabala of the Renaissance."),
+      book("Benz, Ernst.", "Christian Kabbalah: Neglected Child of Theology."),
+      book("Blau, Joseph Leon.", "The Christian Interpretation of the Cabala in the Renaissance."),
+      book("Coudert, Allison P.", "The Impact of the Kabbalah in the Seventeenth Century."),
+      book("Reuchlin, Johann.", "On the Art of the Kabbalah."),
+    ],
+  },
+  "帕拉塞尔苏斯主义": {
+    wikipedia: [
+      { label: "Paracelsus", url: "https://en.wikipedia.org/wiki/Paracelsus" },
+      { label: "Paracelsianism", url: "https://en.wikipedia.org/wiki/Paracelsianism" },
+    ],
+    handbookChapter: "第三部分 —— 帕拉塞尔苏斯主义",
+    books: [
+      book("Ball, Philip.", "The Devil's Doctor: Paracelsus and the World of Renaissance Magic and Science."),
+      book("Debus, Allen.", "The Chemical Philosophy."),
+      book("Moran, Bruce T.", "Andreas Libavius and the Transformation of Alchemy."),
+      book("Webster, Charles.", "Paracelsus: Medicine, Magic and Mission at the End of Time."),
+      book("Weeks, Andrew.", "Paracelsus: Speculative Theory and the Crisis of the Early Reformation."),
+    ],
+  },
+  "玫瑰十字会": {
+    wikipedia: [
+      { label: "Rosicrucianism", url: "https://en.wikipedia.org/wiki/Rosicrucianism" },
+    ],
+    handbookChapter: "第三部分 —— 玫瑰十字会",
+    officialSites: [
+      { label: "Rosicrucian Order, AMORC", url: "https://www.rosicrucian.org/" },
+      { label: "Rosicrucian Fellowship", url: "https://www.rosicrucianfellowship.org/" },
+    ],
+    books: [
+      book("McIntosh, Christopher.", "The Rosicrucians: The History, Mythology, and Rituals of an Esoteric Order."),
+      book("Tilton, Hereward.", "The Quest for the Phoenix: Spiritual Alchemy and Rosicrucianism..."),
+    ],
+  },
+  "基督教神智学": {
+    wikipedia: [
+      { label: "Christian theosophy", url: "https://en.wikipedia.org/wiki/Christian_theosophy" },
+      { label: "Jakob Böhme", url: "https://en.wikipedia.org/wiki/Jakob_B%C3%B6hme" },
+    ],
+    handbookChapter: "第三部分 —— 雅各布·波墨与基督教神智学",
+    books: [
+      book("Boehme, Jacob.", "Aurora / Mysterium Magnum."),
+      book("Faivre, Antoine.", "Theosophy, Imagination, Tradition."),
+      book("Hessayon, Ariel and Sarah Apetrei (eds.).", "An Introduction to Jacob Boehme."),
+      book("Versluis, Arthur.", "Wisdom's Children: A Christian Esoteric Tradition."),
+      book("Weeks, Andrew.", "Boehme: An Intellectual Biography..."),
+    ],
+  },
+  "共济会": {
+    wikipedia: [
+      { label: "Freemasonry", url: "https://en.wikipedia.org/wiki/Freemasonry" },
+    ],
+    handbookChapter: "第三部分 —— 共济会",
+    officialSites: [
+      { label: "United Grand Lodge of England (UGLE)", url: "https://www.ugle.org.uk/" },
+    ],
+    books: [
+      book("Bogdan, Henrik and Jan A. M. Snoek (eds.).", "Handbook of Freemasonry."),
+      book("Hamill, John.", "The Craft: A History of English Freemasonry."),
+      book("Snoek, Joannes A. M.", "Initiating Women in Freemasonry."),
+      book("Stevenson, David.", "The Origins of Freemasonry: Scotland's Century, 1590–1710."),
+    ],
+  },
+  "斯威登堡主义": {
+    wikipedia: [
+      { label: "Swedenborgianism", url: "https://en.wikipedia.org/wiki/Swedenborgianism" },
+      { label: "Swedenborgian Church of North America", url: "https://en.wikipedia.org/wiki/Swedenborgian_Church_of_North_America" },
+    ],
+    handbookChapter: "第三部分 —— 斯威登堡与斯威登堡主义",
+    officialSites: [
+      { label: "Swedenborgian Church of North America", url: "https://swedenborg.org/" },
+      { label: "Swedenborg Foundation", url: "https://swedenborg.com/" },
+    ],
+    books: [
+      book("Block, Marguerite Beck.", "The New Church in the New World."),
+      book("Rose, Jonathan, S. et al. (eds.).", "Emanuel Swedenborg: Essays..."),
+      book("Sigstedt, Cyriel O.", "The Swedenborg Epic."),
+      book("Swedenborg, Emanuel.", "The Letters and Memorials of Emanuel Swedenborg."),
+      book("Synnestvedt, Dan (ed.).", "The World Transformed: Swedenborg and the Last Judgment."),
+    ],
+  },
+  "动物磁气": {
+    wikipedia: [
+      { label: "Animal magnetism", url: "https://en.wikipedia.org/wiki/Animal_magnetism" },
+      { label: "Franz Mesmer", url: "https://en.wikipedia.org/wiki/Franz_Mesmer" },
+    ],
+    handbookChapter: "第三部分 —— 梅斯默与动物磁气",
+    books: [
+      book("Crabtree, Adam.", "From Mesmer to Freud: Magnetic Sleep and the Roots of Psychological Healing."),
+      book("Darnton, Robert.", "Mesmerism and the End of the Enlightenment in France."),
+      book("Ellenberger, Henri.", "The Discovery of the Unconscious."),
+      book("Mesmer, Franz Anton.", "Mesmerism, a Translation of the Original..."),
+      book("Winter, Alison.", "Mesmerized: Powers of Mind in Victorian Britain."),
+    ],
+  },
+  "唯灵论": {
+    wikipedia: [
+      { label: "Spiritualism", url: "https://en.wikipedia.org/wiki/Spiritualism" },
+    ],
+    handbookChapter: "第四部分 —— 唯灵论",
+    officialSites: [
+      { label: "National Spiritualist Association of Churches", url: "https://nsac.org/" },
+      { label: "Spiritualists' National Union", url: "https://snu.org.uk/" },
+    ],
+    books: [
+      book("Braude, Ann.", "Radical Spirits: Spiritualism and Women's Rights in Nineteenth-Century America."),
+      book("Chéroux, Clémént and Andreas Fischer (eds.).", "The Perfect Medium: Photography and the Occult."),
+      book("Cox, Robert S.", "Body and Soul: A Sympathetic History of American Spiritualism."),
+      book("Hardinge, Emma.", "Modern American Spiritualism."),
+      book("Hare, Robert.", "Experimental Investigations of the Spirit Manifestations."),
+    ],
+  },
+  "神智学": {
+    wikipedia: [
+      { label: "Theosophy", url: "https://en.wikipedia.org/wiki/Theosophy" },
+      { label: "Theosophical Society", url: "https://en.wikipedia.org/wiki/Theosophical_Society" },
+    ],
+    handbookChapter: "第四部分 —— H·P·布拉瓦茨基与神智学",
+    officialSites: [
+      { label: "The Theosophical Society, Adyar", url: "https://www.ts-adyar.org/" },
+      { label: "Theosophical Society in America", url: "https://www.theosophical.org/" },
+    ],
+    books: [
+      book("Barker, A. Trevor (ed.).", "The Mahatma Letters to A. P. Sinnett."),
+      book("Blavatsky, H. P.", "The Key to Theosophy / The Secret Doctrine."),
+      book("Campbell, Bruce F.", "Ancient Wisdom Revived: A History of the Theosophical Movement."),
+      book("Gomes, Michael.", "The Dawning of the Theosophical Movement."),
+      book("Kuhn, Alvin Boyd.", "Theosophy: A Revival of Ancient Wisdom."),
+    ],
+  },
+  "人智学": {
+    wikipedia: [
+      { label: "Anthroposophy", url: "https://en.wikipedia.org/wiki/Anthroposophy" },
+      { label: "Anthroposophical Society", url: "https://en.wikipedia.org/wiki/Anthroposophical_Society" },
+    ],
+    handbookChapter: "第四部分 —— 鲁道夫·施泰纳与人智学",
+    officialSites: [
+      { label: "Goetheanum", url: "https://goetheanum.ch/en" },
+      { label: "Anthroposophical Society in America", url: "https://www.anthroposophy.org/" },
+    ],
+    books: [
+      book("Barnes, Henry.", "A Life for the Spirit."),
+      book("Lachman, Gary.", "Rudolf Steiner: An Introduction to His Life and Work."),
+      book("Lindenberg, Christoph.", "Rudolf Steiner: A Biography."),
+      book("McDermott, Robert (ed.).", "The New Essential Steiner."),
+      book("Steiner, Rudolf.", "How to Know Higher Worlds / Intuitive Thinking as a Spiritual Path."),
+    ],
+  },
+  "黄金黎明": {
+    wikipedia: [
+      { label: "Hermetic Order of the Golden Dawn", url: "https://en.wikipedia.org/wiki/Hermetic_Order_of_the_Golden_Dawn" },
+    ],
+    handbookChapter: "第四部分 —— 黄金黎明与东方圣殿骑士团",
+    officialSites: [
+      { label: "The Hermetic Order of the Golden Dawn", url: "https://hermeticgoldendawn.org/" },
+      { label: "Hermetic Order of the Golden Dawn in Britain", url: "https://hogd.org.uk/" },
+    ],
+    books: [
+      book("Howe, Ellic.", "The Magicians of the Golden Dawn."),
+      book("Godwin, Joscelyn.", "The Theosophical Enlightenment."),
+      book("Owen, Alex.", "The Place of Enchantment: British Occultism and the Culture of the Modern."),
+    ],
+  },
+  "O.T.O.": {
+    wikipedia: [
+      { label: "Ordo Templi Orientis", url: "https://en.wikipedia.org/wiki/Ordo_Templi_Orientis" },
+    ],
+    handbookChapter: "第四部分 —— 黄金黎明与东方圣殿骑士团",
+    officialSites: [
+      { label: "Ordo Templi Orientis", url: "https://oto.org/" },
+      { label: "O.T.O. U.S. Grand Lodge", url: "https://oto-usa.org/" },
+    ],
+    books: [
+      book("Crowley, Aleister.", "The Confessions of Aleister Crowley."),
+      book("King, Francis (ed.).", "The Secret Rituals of the O.T.O.."),
+      book("Owen, Alex.", "The Place of Enchantment: British Occultism and the Culture of the Modern."),
+    ],
+  },
+  "第四道": {
+    wikipedia: [
+      { label: "Fourth Way", url: "https://en.wikipedia.org/wiki/Fourth_Way" },
+      { label: "George Gurdjieff", url: "https://en.wikipedia.org/wiki/George_Gurdjieff" },
+    ],
+    handbookChapter: "第四部分 —— 格奥尔基·伊万诺维奇·葛吉夫与第四道",
+    officialSites: [
+      { label: "International Gurdjieff Foundations", url: "https://www.gurdjieff-foundation.org/Home/" },
+      { label: "The Gurdjieff Foundation", url: "https://www.gurdjieff.org/foundation.htm" },
+    ],
+    books: [
+      book("Gurdjieff, G. I.", "Meetings with Remarkable Men / Beelzebub's Tales to His Grandson."),
+      book("Moore, James.", "Gurdjieff: The Anatomy of a Myth."),
+      book("Needleman, Jacob and George Baker (eds.).", "Gurdjieff: Essays and Reflections..."),
+      book("Ouspensky, P. D.", "In Search of the Miraculous."),
+      book("Salzmann, Jeanne de.", "The Reality of Being."),
+    ],
+  },
+  "荣格学派": {
+    wikipedia: [
+      { label: "Analytical psychology", url: "https://en.wikipedia.org/wiki/Analytical_psychology" },
+      { label: "Carl Jung", url: "https://en.wikipedia.org/wiki/Carl_Jung" },
+    ],
+    handbookChapter: "第四部分 —— C·G·荣格与荣格学派",
+    officialSites: [
+      { label: "International Association for Analytical Psychology (IAAP)", url: "https://iaap.org/" },
+    ],
+    books: [
+      book("Bair, Deirde.", "Jung: A Biography."),
+      book("Edinger, Edward.", "Ego and Archetype."),
+      book("Jung, C. G.", "Memories, Dreams, Reflections / Collected Works."),
+      book("Kirsch, Thomas B.", "The Jungians: A Comparative and Historical Perspective."),
+      book("Samuels, Andrew.", "Jung and the Post-Jungians."),
+    ],
+  },
+  "传统主义": {
+    wikipedia: [
+      { label: "Traditionalist School", url: "https://en.wikipedia.org/wiki/Traditionalist_School" },
+      { label: "Rene Guenon", url: "https://en.wikipedia.org/wiki/Ren%C3%A9_Gu%C3%A9non" },
+    ],
+    handbookChapter: "第四部分 —— 勒内·盖农与传统主义",
+    books: [
+      book("Evola, Julius.", "The Path of Cinnabar / Revolt Against the Modern World."),
+      book("Guénon, René.", "The Crisis of the Modern World / The Reign of Quantity and the Signs of the Times."),
+      book("Quinn, William W.", "The Only Tradition."),
+      book("Schuon, Frithjof.", "The Transcendent Unity of Religions."),
+      book("Sedgwick, Mark.", "Against the Modern World."),
+    ],
+  },
+  "二十世纪否定神学": {
+    wikipedia: [
+      { label: "Apophatic theology", url: "https://en.wikipedia.org/wiki/Apophatic_theology" },
+    ],
+    handbookChapter: "第四部分 —— 二十世纪的否定神学",
+    books: [
+      book("Johnston, William.", "Christian Zen / The Mysticism of the Cloud of Unknowing."),
+      book("Merrell-Wolff, Franklin.", "Experience and Philosophy."),
+      book("Nishitani, Keiji.", "Religion and Nothingness."),
+      book("Roberts, Bernadette.", "The Path to No-Self / The Experience of No-Self."),
+      book("Versluis, Arthur.", "Wisdom's Children: A Christian Esoteric Tradition."),
+    ],
+  },
+  "威卡": {
+    wikipedia: [{ label: "Wicca", url: "https://en.wikipedia.org/wiki/Wicca" }],
+    handbookChapter: "第四部分 —— 当代异教",
+    officialSites: [
+      { label: "Covenant of the Goddess", url: "https://cog.org/" },
+      { label: "Aquarian Tabernacle Church", url: "https://www.atcwicca.org/" },
+      { label: "The Pagan Federation", url: "https://www.paganfed.org/" },
+    ],
+    books: [
+      book("Albanese, Catherine.", "Nature Religion in America."),
+      book("Clifton, Chas S.", "Her Hidden Children: The Rise of Wicca and Paganism in America."),
+      book("Gardner, Gerald.", "Witchcraft Today."),
+      book("Hutton, Ronald.", "The Triumph of the Moon."),
+      book("York, Michael.", "Pagan Theology: Paganism as a World Religion."),
+    ],
+  },
+  "重建派异教": {
+    wikipedia: [
+      { label: "Pagan reconstructionism", url: "https://en.wikipedia.org/wiki/Pagan_reconstructionism" },
+    ],
+    handbookChapter: "第四部分 —— 当代异教",
+    officialSites: [
+      { label: "Hellenion", url: "https://www.hellenion.org/" },
+      { label: "Paganachd", url: "https://paganachd.com/" },
+    ],
+    books: [
+      book("Albanese, Catherine.", "Nature Religion in America."),
+      book("Clifton, Chas S.", "Her Hidden Children: The Rise of Wicca and Paganism in America."),
+      book("Hutton, Ronald.", "Blood and Mistletoe."),
+      book("York, Michael.", "Pagan Theology: Paganism as a World Religion."),
+    ],
+  },
+  "新纪元": {
+    wikipedia: [{ label: "New Age", url: "https://en.wikipedia.org/wiki/New_Age" }],
+    handbookChapter: "第四部分 —— 新纪元",
+    books: [
+      book("Hammer, Olav.", "Claiming Knowledge."),
+      book("Hanegraaff, Wouter J.", "New Age Religion and Western Culture."),
+      book("Heelas, Paul.", "The New Age Movement."),
+      book("Kemp, Daren.", "New Age: A Guide."),
+      book("York, Michael.", "The Emerging Network: A Sociology of the New Age and Neo-Pagan Movements."),
+    ],
+  },
+};
+
 for (const detail of RESULT_DETAILS) {
   const quoteMap: Record<string, string> = {
     "毕达哥拉斯主义":
@@ -293,4 +755,5 @@ for (const detail of RESULT_DETAILS) {
 
   detail.introductionQuote = quoteMap[detail.systemName] ?? detail.introductionQuote;
   detail.highlightedQuote = quoteMap[detail.systemName] ?? detail.highlightedQuote;
+  detail.resourceGuide = RESOURCE_GUIDES_BY_NAME[detail.systemName];
 }

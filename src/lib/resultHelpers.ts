@@ -1,4 +1,5 @@
 import { RESULT_DETAILS_BY_NAME } from "../../resultText";
+import type { ResourceGuide } from "../../resultText";
 import { systems } from "../data/systems";
 import { FEATURE_LABELS } from "./featureMap";
 import type { FeatureKey, FeatureScores, RankedSystemResult } from "./scoring";
@@ -15,6 +16,7 @@ export type ResultViewModel = {
   shortSummary: string;
   longDescription: string;
   resources: string[];
+  resourceGuide?: ResourceGuide;
   resonanceWords: string[];
 };
 
@@ -81,6 +83,7 @@ export function buildResultViewModels(
       longDescription:
         detail?.longDescription ?? detail?.shortSummary ?? "",
       resources: detail?.resources ?? [],
+      resourceGuide: detail?.resourceGuide,
       resonanceWords: getTopResonanceWords(result.feature_scores, 3),
     };
   });

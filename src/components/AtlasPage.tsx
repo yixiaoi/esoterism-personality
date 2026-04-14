@@ -369,9 +369,35 @@ export function AtlasPage({
               }}
             >
               <div>
-                <div style={styles.cardMeta}>
-                  <span style={styles.cardCode}>{entry.archiveCode}</span>
-                  <span style={styles.cardEra}>{entry.era}</span>
+                <div
+                  style={{
+                    ...styles.cardMeta,
+                    gap: isMobile ? "6px" : styles.cardMeta.gap,
+                    fontSize: isMobile ? "7px" : styles.cardMeta.fontSize,
+                    letterSpacing: isMobile ? "0.08em" : styles.cardMeta.letterSpacing,
+                    alignItems: isMobile ? "flex-start" : styles.cardMeta.alignItems,
+                  }}
+                >
+                  <span
+                    style={{
+                      ...styles.cardCode,
+                      flexShrink: 0,
+                    }}
+                  >
+                    {entry.archiveCode}
+                  </span>
+                  <span
+                    style={{
+                      ...styles.cardEra,
+                      maxWidth: isMobile ? "58%" : undefined,
+                      textAlign: "right",
+                      whiteSpace: isMobile ? "normal" : "nowrap",
+                      lineHeight: isMobile ? 1.35 : 1.4,
+                      overflowWrap: "anywhere",
+                    }}
+                  >
+                    {entry.era}
+                  </span>
                 </div>
                 <h2
                   style={{

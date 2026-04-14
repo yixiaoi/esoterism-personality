@@ -150,7 +150,7 @@ const styles = {
   },
   cardMeta: {
     display: "flex",
-    justifyContent: "space-between",
+    justifyContent: "flex-end",
     gap: "12px",
     alignItems: "baseline",
     color: "#b0b0b0",
@@ -158,10 +158,6 @@ const styles = {
     letterSpacing: "0.16em",
     textTransform: "uppercase" as const,
     fontFamily: sansFont,
-  },
-  cardCode: {
-    opacity: 0.72,
-    flexShrink: 1,
   },
   cardEra: {
     opacity: 0.92,
@@ -372,28 +368,16 @@ export function AtlasPage({
                 <div
                   style={{
                     ...styles.cardMeta,
-                    gap: isMobile ? "6px" : styles.cardMeta.gap,
-                    fontSize: isMobile ? "7px" : styles.cardMeta.fontSize,
+                    fontSize: isMobile ? "9px" : styles.cardMeta.fontSize,
                     letterSpacing: isMobile ? "0.08em" : styles.cardMeta.letterSpacing,
-                    alignItems: isMobile ? "flex-start" : styles.cardMeta.alignItems,
                   }}
                 >
                   <span
                     style={{
-                      ...styles.cardCode,
-                      flexShrink: 0,
-                    }}
-                  >
-                    {entry.archiveCode}
-                  </span>
-                  <span
-                    style={{
                       ...styles.cardEra,
-                      maxWidth: isMobile ? "58%" : undefined,
                       textAlign: "right",
-                      whiteSpace: isMobile ? "normal" : "nowrap",
-                      lineHeight: isMobile ? 1.35 : 1.4,
-                      overflowWrap: "anywhere",
+                      whiteSpace: "nowrap",
+                      lineHeight: 1.35,
                     }}
                   >
                     {entry.era}

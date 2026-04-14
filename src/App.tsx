@@ -9,6 +9,8 @@ import { systems } from "./data/systems";
 import { HomePage } from "./components/HomePage";
 import { QuizPage } from "./components/QuizPage";
 import { ResultPage } from "./components/ResultPage";
+import { AtlasPage } from "./components/AtlasPage";
+import { AtlasDetailPage } from "./components/AtlasDetailPage";
 import {
   buildResultViewModels,
   type ResultViewModel,
@@ -26,8 +28,16 @@ import {
   trackLandingPageVisit,
   trackQuizCompleted,
 } from "./lib/analytics";
+import { ATLAS_ENTRIES, ATLAS_ENTRY_MAP } from "./lib/atlas";
 
-type PageState = "home" | "quiz" | "loading" | "result";
+type PageState =
+  | "home"
+  | "quiz"
+  | "loading"
+  | "result"
+  | "atlas"
+  | "atlas_detail";
+type AtlasSource = "home" | "result" | null;
 type FeatureAnswerState = Partial<UserFeatureAnswers>;
 type FilterQuestionId = (typeof FILTER_QUESTIONS)[number]["id"];
 type FilterAnswerState = Partial<Record<FilterQuestionId, 0 | 1 | 2 | 3 | 4>>;
@@ -54,6 +64,8 @@ export default function App() {
   const [showWarning, setShowWarning] = useState(false);
   const [results, setResults] = useState<ResultViewModel[]>([]);
   const [activeViewId, setActiveViewId] = useState<string | null>(null);
+  const [activeAtlasEntryId, setActiveAtlasEntryId] = useState<string | null>(null);
+  const [atlasSource, setAtlasSource] = useState<AtlasSource>(null);
 
   const totalQuestionCount = FEATURE_QUESTIONS.length + FILTER_QUESTIONS.length;
   const answeredCount =
@@ -150,12 +162,71 @@ export default function App() {
 
   const handleBackHome = () => {
     resetQuizState();
+    setAtlasSource(null);
     setPage("home");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleRestart = () => {
     handleStart();
+  };
+
+  const handleViewAtlas = (source: AtlasSource) => {
+    setAtlasSource(source);
+    setActiveAtlasEntryId(null);
+    setPage("atlas");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleSelectAtlasEntry = (id: string) => {
+    setActiveAtlasEntryId(id);
+    setPage("atlas_detail");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleBackToAtlas = () => {
+    setPage("atlas");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleReturnFromAtlas = () => {
+    if (atlasSource === "result" && results.length > 0) {
+      setPage("result");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (atlasSource === "home") {
+      setPage("home");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    handleStart();
+  };
+
+  const getAtlasReturnLabel = () => {
+    if (atlasSource === "result" && results.length > 0) {
+      return "← 返回我的结果";
+    }
+
+    if (atlasSource === "home") {
+      return "← 返回首页";
+    }
+
+    return "← 返回测试";
+  };
+
+  const getAtlasDetailContextLabel = () => {
+    if (atlasSource === "result" && results.length > 0) {
+      return "返回我的结果";
+    }
+
+    if (atlasSource === "home") {
+      return "返回首页";
+    }
+
+    return "开始测试";
   };
 
   if (page === "loading") {
@@ -207,12 +278,57 @@ export default function App() {
         systemNameMap={systemNameMap}
         onSwitchView={handleSwitchView}
         onRestart={handleRestart}
+        onViewAtlas={() => handleViewAtlas("result")}
       />
     );
   }
 
   if (page === "home") {
-    return <HomePage onStart={handleStart} />;
+    return (
+      <HomePage
+        onStart={handleStart}
+        onViewAtlas={() => handleViewAtlas("home")}
+      />
+    );
+  }
+
+  if (page === "atlas") {
+    return (
+      <AtlasPage
+        entries={ATLAS_ENTRIES}
+        onSelectEntry={handleSelectAtlasEntry}
+        onStartQuiz={handleStart}
+        onReturnToSource={handleReturnFromAtlas}
+        returnToSourceLabel={getAtlasReturnLabel()}
+      />
+    );
+  }
+
+  if (page === "atlas_detail" && activeAtlasEntryId) {
+    const activeEntry = ATLAS_ENTRY_MAP[activeAtlasEntryId];
+
+    if (!activeEntry) {
+      return (
+        <AtlasPage
+          entries={ATLAS_ENTRIES}
+          onSelectEntry={handleSelectAtlasEntry}
+          onStartQuiz={handleStart}
+          onReturnToSource={handleReturnFromAtlas}
+          returnToSourceLabel={getAtlasReturnLabel()}
+        />
+      );
+    }
+
+    return (
+      <AtlasDetailPage
+        entry={activeEntry}
+        onBackAtlas={handleBackToAtlas}
+        onStartQuiz={handleStart}
+        onViewAtlas={handleBackToAtlas}
+        onReturnToSource={handleReturnFromAtlas}
+        returnToSourceLabel={getAtlasDetailContextLabel()}
+      />
+    );
   }
 
   return (

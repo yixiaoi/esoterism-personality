@@ -10,6 +10,7 @@ interface ResultPageProps {
   systemNameMap: Record<string, string>;
   onSwitchView: (id: string) => void;
   onRestart: () => void;
+  onViewAtlas: () => void;
 }
 
 const styles = {
@@ -298,11 +299,29 @@ const styles = {
     marginTop: "88px",
     textAlign: "center" as const,
   },
+  footerActions: {
+    display: "flex",
+    justifyContent: "center",
+    gap: "14px",
+    flexWrap: "wrap" as const,
+  },
+  primaryButton: {
+    backgroundColor: "#111111",
+    color: "#ffffff",
+    border: "1px solid #111111",
+    borderRadius: "999px",
+    padding: "16px 24px",
+    cursor: "pointer",
+    fontSize: "10px",
+    letterSpacing: "0.3em",
+    textTransform: "uppercase" as const,
+  },
   button: {
     backgroundColor: "transparent",
     color: "#9a9a9a",
-    border: "none",
-    padding: "0",
+    border: "1px solid #d8d3cc",
+    borderRadius: "999px",
+    padding: "16px 24px",
     cursor: "pointer",
     fontSize: "10px",
     letterSpacing: "0.3em",
@@ -342,6 +361,7 @@ export function ResultPage({
   systemNameMap,
   onSwitchView,
   onRestart,
+  onViewAtlas,
 }: ResultPageProps) {
   const { isMobile, isTablet } = useViewport();
   const mainResult =
@@ -628,9 +648,33 @@ export function ResultPage({
         </section>
 
         <div style={styles.footer}>
-          <button type="button" onClick={onRestart} style={styles.button}>
-            重新开始测试
-          </button>
+          <div
+            style={{
+              ...styles.footerActions,
+              flexDirection: isMobile ? "column" : "row",
+            }}
+          >
+            <button
+              type="button"
+              onClick={onRestart}
+              style={{
+                ...styles.primaryButton,
+                width: isMobile ? "100%" : "auto",
+              }}
+            >
+              再测试一次
+            </button>
+            <button
+              type="button"
+              onClick={onViewAtlas}
+              style={{
+                ...styles.button,
+                width: isMobile ? "100%" : "auto",
+              }}
+            >
+              查看完整图鉴
+            </button>
+          </div>
         </div>
       </div>
     </div>

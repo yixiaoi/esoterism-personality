@@ -15,6 +15,7 @@ import {
   buildResultViewModels,
   type ResultViewModel,
 } from "./lib/resultHelpers";
+import { getPreferenceScores } from "./lib/preferenceScores";
 import {
   convertTextStrictness,
   rankSystems,
@@ -274,6 +275,7 @@ export default function App() {
     return (
       <ResultPage
         results={results}
+        preferenceScores={getPreferenceScores(featureAnswers as UserFeatureAnswers)}
         activeViewId={activeViewId}
         systemNameMap={systemNameMap}
         onSwitchView={handleSwitchView}

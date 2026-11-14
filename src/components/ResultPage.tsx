@@ -1,11 +1,14 @@
 import type { CSSProperties } from "react";
 
+import { PreferenceRadar } from "./PreferenceRadar";
+import type { PreferenceScore } from "../lib/preferenceScores";
 import { useViewport } from "../lib/useViewport";
 import type { ResultViewModel } from "../lib/resultHelpers";
 import type { ResourceBook, ResourceLink } from "../../resultText";
 
 interface ResultPageProps {
   results: ResultViewModel[];
+  preferenceScores: PreferenceScore[];
   activeViewId: string | null;
   systemNameMap: Record<string, string>;
   onSwitchView: (id: string) => void;
@@ -56,15 +59,6 @@ const styles = {
   heroTop: {
     textAlign: "center" as const,
   },
-  heroRank: {
-    display: "inline-block",
-    border: "1px solid #000000",
-    padding: "6px 12px",
-    fontSize: "10px",
-    letterSpacing: "0.5em",
-    textTransform: "uppercase" as const,
-    marginBottom: "34px",
-  },
   heroName: {
     fontSize: "52px",
     fontWeight: 300,
@@ -98,31 +92,6 @@ const styles = {
     maxWidth: "760px",
     margin: "0 auto",
     fontStyle: "italic",
-  },
-  resonanceRow: {
-    display: "flex",
-    justifyContent: "center",
-    gap: "24px",
-    margin: "64px 0",
-    padding: "36px 0",
-    borderTop: "1px solid #f7f7f7",
-    borderBottom: "1px solid #f7f7f7",
-  },
-  resonanceItem: {
-    textAlign: "center" as const,
-    minWidth: "140px",
-  },
-  resonanceLabel: {
-    fontSize: "8px",
-    letterSpacing: "0.3em",
-    textTransform: "uppercase" as const,
-    color: "#c0c0c0",
-    marginBottom: "12px",
-  },
-  resonanceWord: {
-    fontSize: "20px",
-    letterSpacing: "0.18em",
-    color: "#222222",
   },
   section: {
     marginTop: "56px",
@@ -357,13 +326,14 @@ function renderLinks(
 
 export function ResultPage({
   results,
+  preferenceScores,
   activeViewId,
   systemNameMap,
   onSwitchView,
   onRestart,
   onViewAtlas,
 }: ResultPageProps) {
-  const { isMobile, isTablet } = useViewport();
+  const { width, isMobile, isTablet } = useViewport();
   const mainResult =
     results.find((result) => result.id === activeViewId) ?? results[0];
   const secondaryResults = results.filter((result) => result.id !== mainResult?.id);
@@ -386,7 +356,7 @@ export function ResultPage({
             marginBottom: isMobile ? "44px" : "64px",
           }}
         >
-          <div style={styles.eyebrow}>Top 4 Systems</div>
+          <div style={styles.eyebrow} lang="en">Your Esoteric Personality</div>
           <h1
             style={{
               ...styles.title,
@@ -405,15 +375,6 @@ export function ResultPage({
           }}
         >
           <div style={styles.heroTop}>
-            <div
-              style={{
-                ...styles.heroRank,
-                marginBottom: isMobile ? "22px" : "34px",
-                letterSpacing: isMobile ? "0.22em" : "0.5em",
-              }}
-            >
-              No.0{mainResult.rank} 主导契合
-            </div>
             <div
               style={{
                 ...styles.heroScore,
@@ -455,28 +416,7 @@ export function ResultPage({
             </div>
           </div>
 
-          <div
-            style={{
-              ...styles.resonanceRow,
-              flexDirection: isMobile ? "column" : "row",
-              gap: isMobile ? "18px" : "24px",
-              margin: isMobile ? "40px 0" : "64px 0",
-              padding: isMobile ? "24px 0" : "36px 0",
-            }}
-          >
-            {mainResult.resonanceWords.map((word, index) => (
-              <div
-                key={word}
-                style={{
-                  ...styles.resonanceItem,
-                  minWidth: isMobile ? "auto" : "140px",
-                }}
-              >
-                <div style={styles.resonanceLabel}>Resonance 0{index + 1}</div>
-                <div style={styles.resonanceWord}>{word}</div>
-              </div>
-            ))}
-          </div>
+          <PreferenceRadar scores={preferenceScores} compact={width < 550} />
 
           <section style={styles.section}>
             <div style={styles.sectionTitle}>流派详细解释</div>

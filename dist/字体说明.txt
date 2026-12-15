@@ -1,3 +1,0 @@
-pixel.woff2 是 Fusion Pixel 12px（缝合像素字体），Copyright (c) 2022 TakWolf，https://takwolf.com
-采用 SIL Open Font License 1.1 授权：https://openfontlicense.org
-请和字体一起保留这份说明。

@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>答卷统计 · 神秘学者测试</title><link rel="icon" href="favicon.png"><link rel="stylesheet" href="admin.css"></head><body>
+<header><a href="./">神秘学者测试</a><span>私人统计</span></header>
+<main><h1>答卷观察簿</h1><p class="intro">从完成的答卷中，看看大家与谁相似，又如何回答。</p>
+<section id="login"><form id="login-form"><label for="password">统计后台密码</label><div class="line"><input type="password" id="password" required autocomplete="current-password"><button>查看统计</button></div><p>密码仅用于本次查看，不保存在浏览器中。</p></form></section>
+<p id="message" role="status" aria-live="polite"></p>
+<div id="dashboard" hidden>
+<form id="filters"><label>开始日期<input name="from" type="date"></label><label>结束日期<input name="to" type="date"></label><label>来源<select name="site"><option value="">两个站点</option value="github">GitHub Pages</option><option value="cloudflare">Cloudflare Pages</option></select></label><label>题量<select name="mode"><option value="">两种版本</option><option value="1">简版 · 36 题</option><option value="2">完整版 · 72 题</option></select></label><label>数据<select name="test"><option value="0">正式答卷</option><option value="1">仅上线验证答卷</option></select></label><button>刷新统计</button><button type="button" id="export">导出答卷 CSV</button><button type="button" id="logout" class="quiet">退出</button></form>
+<p id="asof" class="note"></p>
+<div id="totals" class="totals"></div>
+<p class="note">完成次数包含重新测试。匿名浏览器数按当前筛选范围去重，换设备、换站点或清除浏览器数据可能重复。日期按 UTC 的接收时间统计。拦截统计或离线未送达的答卷不会计入。</p>
+<section><h2>每天完成多少份</h2><div id="daily"></div></section>
+<section><h2>最相似的神秘学者</h2><p class="note">每份有有效答案的答卷只计入首位匹配；没有足够有效答案的答卷单独列出。</p><div id="results" class="results"></div></section>
+<section><div class="section-head"><h2>每道题的回答</h2><label class="search">搜索题目<input type="search" id="search" placeholder="输入题目文字或编号"></label></div><div id="legend" class="legend"></div><p class="note">百分比以回答过这道题的答卷为分母；简版未出现的题目不计入。不记录尚未完成的答题过程。</p><div id="questions"></div></section>
+</div></main><footer>作者 umi · 仅供站点管理者查看 · 答卷版本 2026-12-15</footer><script type="module" src="admin.js"></script></body></html>

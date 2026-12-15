@@ -1,0 +1,23 @@
+import {rawCSV} from './admin-utils.js';
+const API='https://esoterism-personality.pages.dev/api/',host='esoterism-personality.pages.dev';
+if(location.hostname!==host&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')location.replace('https://'+host+'/admin.html');
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const choices=[['-2','完全反对','#cb6459'],['-1','比较反对','#eab7a3'],['0','不确定','#b6c2c5'],['1','比较支持','#9ac8a5'],['2','完全支持','#327962'],['u','不了解','#699cb5'],['x','不认同前提','#9b84b0']];
+let password='',data=null,loading=false;
+const params=()=>new URLSearchParams([...new FormData($('#filters'))].filter(([,v])=>v));
+async function get(path){const r=await fetch(API+path,{headers:{Authorization:'Bearer '+password},credentials:'omit',cache:'no-store'});if(r.status===401)throw Error('密码不正确，请重新输入。');if(!r.ok)throw Error('统计暂时不可用，请稍后刷新。测试网页仍可正常使用。');return r.json();}
+async function refresh(){if(loading)return;loading=true;$('#message').textContent='正在读取答卷…';try{data=await get('stats?'+params());$('#login').hidden=true;$('#dashboard').hidden=false;$('#password').value='';render();$('#message').textContent=data.completed?'':'还没有收到符合条件的答卷。完成一次测试后再刷新即可。';}catch(e){$('#message').textContent=e.message;}finally{loading=false;}}
+$('#login-form').addEventListener('submit',e=>{e.preventDefault();password=$('#password').value;void refresh();});
+$('#filters').addEventListener('submit',e=>{e.preventDefault();void refresh();});
+$('#logout').onclick=()=>{password='';data=null;$('#dashboard').hidden=true;$('#login').hidden=false;for(const id of ['totals','daily','results','questions'])$('#'+id).replaceChildren();$('#message').textContent='已退出';};
+$('#search').addEventListener('input',renderQuestions);
+function render(){
+ const short=data.groups.filter(g=>g.mode===1).reduce((n,g)=>n+g.count,0),full=data.groups.filter(g=>g.mode===2).reduce((n,g)=>n+g.count,0);
+ $('#asof').textContent=`答卷版本 ${data.version} · 更新于 ${new Date(data.asOf).toLocaleString()} · 日期范围按 UTC`;
+ $('#totals').innerHTML=[[data.completed,'完成次数'],[data.browsers,'匿名浏览器数'],[short,'简版答卷'],[full,'完整版答卷']].map(([n,label])=>`<div class="metric"><b>${n.toLocaleString()}</b><span>${label}</span></div>`).join('');
+ const max=Math.max(1,...data.daily.map(d=>d.count));$('#daily').innerHTML=data.daily.map(d=>`<div class="day"><span>${esc(d.day)}</span><span class="bar"><i style="width:${d.count/max*100}%"></i></span><span class="count">${d.count}</span></div>`).join('')||'<p class="note">暂无完成记录。</p>';
+ $('#results').innerHTML=[...data.results].sort((a,b)=>b.count-a.count).map(p=>`<div class="scholar"><span>${['lead','gichtel'].includes(p.id)?'':`<img src="portraits/${esc(p.id)}.webp" alt="" loading="lazy">`}${esc(p.name)}</span><span class="bar"><i style="width:${data.completed?p.count/data.completed*100:0}%"></i></span><span class="count">${p.count} · ${data.completed?(p.count/data.completed*100).toFixed(1):'0.0'}%</span></div>`).join('')+`<p class="note">无有效匹配：${data.noResult} 份</p>`;
+ $('#legend').innerHTML=choices.map(([,label,color])=>`<span><i style="background:${color}"></i>${label}</span>`).join('');renderQuestions();
+}
+function renderQuestions(){if(!data)return;const search=$('#search').value.trim().toLowerCase();$('#questions').innerHTML=data.questions.map((q,i)=>({...q,index:i+1})).filter(q=>!search||(q.text+' '+q.id+' '+q.index).toLowerCase().includes(search)).map(q=>`<article class="question"><h3>${q.index}. ${esc(q.text)}</h3><small>${esc(q.id)} · ${q.level===1?'简版与完整版':'仅完整版'} · 回答 ${q.total} 份</small><div class="stack">${choices.map(([k,label,color])=>`<span style="background:${color};width:${q.total?q.counts[k]/q.total*100:0}%" title="${label} ${q.counts[k]} 份"></span>`).join('')}</div><div class="breakdown">${choices.map(([k,label])=>`<span>${label} ${q.counts[k]}（${q.total?(q.counts[k]/q.total*100).toFixed(1):'0.0'}%）</span>`).join('')}</div></article>`).join('');}
+$('#export').onclick=async()=>{const button=$('#export');button.disabled=true;$('#message').textContent='正在导出当前筛选范围内的答卷…';try{const q=params(),rows=[];let page;do{page=await get('export?'+q);rows.push(...page.rows);q.set('snapshot',page.snapshot);if(page.next)q.set('cursor',page.next);}while(page.next);const blob=new Blob([rawCSV(rows,data.questions)],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='神秘学者测试-答卷-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);$('#message').textContent=`已导出 ${rows.length} 份答卷。列标题为题目编号，可在每题统计中查阅对应题目。`;}catch(e){$('#message').textContent=e.message;}finally{button.disabled=false;}};

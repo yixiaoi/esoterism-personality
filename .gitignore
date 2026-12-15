@@ -1,0 +1,4 @@
+.superpowers/
+.wrangler/
+.dev.vars
+.env.local

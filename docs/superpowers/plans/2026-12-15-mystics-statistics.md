@@ -27,5 +27,5 @@ Duplicate sends; malformed/incomplete payloads; zero usable answers; database qu
 ### Task 3: Deploy and verify
 - [x] Run tests/build and independent review; fix issues with regression coverage.
 - [x] Provision free D1 and bind MYSTICS_DB; set ADMIN_PASSWORD secret through Cloudflare UI.
-- [ ] Push exact reviewed source to deployment main and monitor both deployments.
-- [ ] Verify live website, complete sample with excluded test header, authenticated statistics, deduplication, both origins, and CSV. QA rows are isolated with is_test=1 and excluded by default; no production deletion required.
+- [x] Push exact reviewed source to deployment main and monitor both deployments.
+- [x] Verify live website, complete sample with excluded test header, authenticated statistics, deduplication, both origins, and CSV. QA rows are isolated with is_test=1 and excluded by default; no production deletion required.
